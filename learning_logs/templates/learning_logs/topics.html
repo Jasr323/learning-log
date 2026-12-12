@@ -1,0 +1,65 @@
+{% extends "learning_logs/base.html" %}
+
+{% block page_header %}
+
+<h1>My Topics</h1>
+
+{% endblock page_header %}
+
+{% block content %}
+
+<div class="mb-4">
+    <a class="btn btn-primary"
+       href="{% url 'learning_logs:new_topic' %}">
+        + Add New Topic
+    </a>
+</div>
+
+<div class="row">
+
+    {% for topic in topics %}
+
+    <div class="col-12 col-md-6 col-lg-4 mb-3">
+
+        <div class="card h-100 shadow-sm">
+
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0 text-break">
+                    {{ topic }}
+                </h5>
+            </div>
+
+            <div class="card-body">
+
+                <p class="card-text">
+                    Created: {{ topic.date_added|date:'M d, Y' }}
+                </p>
+
+                <p class="card-text">
+                    Entries: {{ topic.entry_set.count }}
+                </p>
+
+                <a class="btn btn-outline-primary"
+                   href="{% url 'learning_logs:topic' topic.id %}">
+                    View Entries
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="col-12">
+        <div class="alert alert-info">
+            No topics have been added yet.
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock content %}
